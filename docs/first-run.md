@@ -4,6 +4,10 @@ Use this walkthrough to check an installation with no inbox, contacts or outgoin
 
 [Watch the 19-second walkthrough (MP4)](https://github.com/rhfardin/freesender/releases/download/v1.0.0/FreeSender-first-run.mp4) · [Report setup feedback](https://github.com/rhfardin/freesender/issues/new?template=installation.yml)
 
+## Preview the rules first
+
+[Open the interactive demo](https://freesender.site/demo/). Choose **Missing opt-out line** and add a new line with `Reply "stop" and I won't email again`. The block should clear. You can also test how first-name fallbacks work and how the reply rules treat quoted text. Use invented data. The demo does not create an account, write to a database or send email.
+
 ## Choose an installation
 
 For a hosted instance, follow the [Cloudflare instructions](../README.md#install-the-easy-way-no-terminal), then continue at [Create the owner account](#create-the-owner-account). For a local trial, follow the steps below.
@@ -16,7 +20,7 @@ Use Node.js 24 or 26 and pnpm 10.18.0. Run these commands in a new folder. Skip 
 git clone https://github.com/rhfardin/freesender.git
 cd freesender
 pnpm install --frozen-lockfile
-cp .dev.vars.example .dev.vars
+cp -n .dev.vars.example .dev.vars
 ```
 
 Open `.dev.vars` in a text editor. Fill the three empty values with **different** random strings. You can run `openssl rand -base64 32` separately for each value. Keep the file private.

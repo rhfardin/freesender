@@ -42,6 +42,13 @@ describe("merge tags", () => {
     expect(renderTemplate("{{email_1}}", vars).text).toBe("Hey Jo,\nfull pre-written email.");
   });
 
+  it("treats inherited names as missing while keeping real columns with those names", () => {
+    expect(renderTemplate("{{constructor|friend}} {{__proto__}}", {})).toEqual({
+      text: "friend {{__proto__}}", missing: ["__proto__"],
+    });
+    expect(renderTemplate("{{constructor}}", { constructor: "Lee" }).text).toBe("Lee");
+  });
+
   it("reports a tag with no value instead of sending a blank", () => {
     const out = renderTemplate("Hi {{first_name}} {{nickname}} {{phone}}", vars);
     expect(out.missing).toEqual(["nickname", "phone"]);

@@ -8,5 +8,5 @@
       "@/*": ["./src/web/*"]
     }
   },
-  "include": ["src/web", "src/core"]
+  "include": ["src/web", "src/core", "demo/*.ts"]
 }

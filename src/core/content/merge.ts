@@ -91,7 +91,8 @@ export function renderTemplate(template: string, vars: MergeVars): { text: strin
   const missing = new Set<string>();
   const render = (src: string, depth: number): string =>
     walk(src, (tag, raw) => {
-      const value = vars[tag.key]?.trim();
+      // Only spreadsheet fields can supply a value, even for a tag named "constructor".
+      const value = Object.hasOwn(vars, tag.key) ? vars[tag.key]?.trim() : undefined;
       if (value) return value;
       if (tag.fallback !== undefined && depth < 4) return render(tag.fallback.trim(), depth + 1);
       missing.add(tag.key);

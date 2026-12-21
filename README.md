@@ -4,15 +4,18 @@
 
 FreeSender is a self-hosted email campaign manager for Cloudflare Workers. Review a batch before it goes out, follow replies across inboxes and stop follow-ups when a recipient opts out. You control your deployment and choose your own mail provider.
 
-**Website:** [freesender.site](https://freesender.site)
+**[Try FreeSender in your browser](https://freesender.site/demo/)** · [First-run guide](docs/first-run.md) · [Watch setup (19s)](https://github.com/rhfardin/freesender/releases/download/v1.0.0/FreeSender-first-run.mp4) · [Contribute](CONTRIBUTING.md)
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/rhfardin/freesender)
+### Try it without an inbox
 
-[First-run guide](docs/first-run.md) · [Watch setup (19s)](https://github.com/rhfardin/freesender/releases/download/v1.0.0/FreeSender-first-run.mp4) · [Installation feedback](https://github.com/rhfardin/freesender/issues/new?template=installation.yml) · [Contribute](CONTRIBUTING.md)
+Choose **Missing merge tag** to see why a draft gets blocked. Replace `{{topic}}` with `{{topic|workshop}}` to fix it. In **Reply handling**, compare an opt-out with a reply that quotes an old footer. The demo runs the project's own text rules in your browser. It uses sample data and sends no email.
 
-Try the [local walkthrough](docs/first-run.md#run-locally) to create a draft and check the approval screen without connecting a mailbox or sending email.
-
-**Test a reply locally.** What happens when someone writes “Yes, I saw this. Please don’t email me again”? The [reply tests](docs/first-run.md#check-reply-handling-without-a-mailbox) show how FreeSender prioritizes the opt-out and ignores quoted messages.
+| Goal | Where to start |
+| --- | --- |
+| Test the rules offline | [Build one HTML file](CONTRIBUTING.md#run-the-demo-offline) |
+| Explore the full dashboard | [Create a local draft](docs/first-run.md#run-locally) |
+| Host your own instance | [Prepare keys and deploy](#install-the-easy-way-no-terminal) |
+| Report a setup problem | [Installation feedback](https://github.com/rhfardin/freesender/issues/new?template=installation.yml) |
 
 ![FreeSender dashboard on a fresh installation](docs/images/overview.png)
 
@@ -47,8 +50,10 @@ Try the [local walkthrough](docs/first-run.md#run-locally) to create a draft and
 ## Install: the easy way (no terminal)
 
 1. **Make three secret values.** Open [freesender.site/#keys](https://freesender.site/#keys) and press "Make keys". The keys are made in your browser and sent nowhere. Save them somewhere safe; you need `CREDENTIALS_KEY` again only if you ever move the app.
-2. **Press the button** at the top of this page. Cloudflare copies this project into your GitHub account, creates the database, storage and inbox timers, and asks for the three values from step 1.
+2. **Press the button** below. Cloudflare copies this project into your GitHub account, creates the database, storage and inbox timers, and asks for the three values from step 1.
 3. **Create your account.** Open the address Cloudflare gives you (it looks like `https://freesender.yourname.workers.dev`), enter the `SETUP_CODE` and pick your email and password. This works once; after that, sign-up is closed for good.
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/rhfardin/freesender)
 
 ## Install: with a terminal
 
@@ -119,8 +124,9 @@ Only email people you have a real reason to contact, say who you are, and honour
 Read the [contribution guide](CONTRIBUTING.md) for the local setup, testing and pull request process. For installation problems, see [troubleshooting](docs/first-run.md#troubleshooting).
 
 ```bash
-cp .dev.vars.example .dev.vars   # fill in the three required values
-pnpm install
+cp -n .dev.vars.example .dev.vars   # keep existing local secrets
+pnpm install --frozen-lockfile
+# Fill in the three required values in .dev.vars before continuing.
 pnpm db:migrate                   # local database
 pnpm dev                          # http://localhost:8795
 pnpm typecheck && pnpm test && pnpm build

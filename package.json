@@ -12,6 +12,7 @@
     "dev:api": "wrangler dev --port 8795",
     "dev:web": "vite --port 5195",
     "build": "vite build",
+    "demo": "node demo/build.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.web.json",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
