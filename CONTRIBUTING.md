@@ -1,6 +1,6 @@
 # Contributing to FreeSender
 
-Start with [installation feedback](https://github.com/rhfardin2/freesender/issues/new?template=installation.yml) or a [bug report](https://github.com/rhfardin2/freesender/issues/new?template=bug.yml). A clearer setup step is a useful contribution. For a large change, open an issue first so we can discuss the approach.
+Start with [installation feedback](https://github.com/rhfardin/freesender/issues/new?template=installation.yml) or a [bug report](https://github.com/rhfardin/freesender/issues/new?template=bug.yml). A clearer setup step is a useful contribution. For a large change, open an issue first so we can discuss the approach.
 
 ## Run locally
 

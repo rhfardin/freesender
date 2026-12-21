@@ -60,7 +60,7 @@
   "homepage": "https://freesender.site",
   "repository": {
     "type": "git",
-    "url": "https://github.com/rhfardin2/freesender.git"
+    "url": "https://github.com/rhfardin/freesender.git"
   },
   "cloudflare": {
     "bindings": {

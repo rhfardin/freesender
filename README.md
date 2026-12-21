@@ -4,9 +4,9 @@ A free cold email sender you host yourself on Cloudflare. It works like Smartlea
 
 **Website:** [freesender.site](https://freesender.site)
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/rhfardin2/freesender)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/rhfardin/freesender)
 
-[First-run guide](docs/first-run.md) · [Watch setup (19s)](https://github.com/rhfardin2/freesender/releases/download/v1.0.0/FreeSender-first-run.mp4) · [Installation feedback](https://github.com/rhfardin2/freesender/issues/new?template=installation.yml) · [Contribute](CONTRIBUTING.md)
+[First-run guide](docs/first-run.md) · [Watch setup (19s)](https://github.com/rhfardin/freesender/releases/download/v1.0.0/FreeSender-first-run.mp4) · [Installation feedback](https://github.com/rhfardin/freesender/issues/new?template=installation.yml) · [Contribute](CONTRIBUTING.md)
 
 Try the [local walkthrough](docs/first-run.md#run-locally) to create a draft and check the approval screen without connecting a mailbox or sending email.
 
@@ -51,7 +51,7 @@ Try the [local walkthrough](docs/first-run.md#run-locally) to create a draft and
 Use Node.js 24 or 26 and pnpm 10.18.0. Check that Wrangler is signed into the intended account before deploying.
 
 ```bash
-git clone https://github.com/rhfardin2/freesender.git
+git clone https://github.com/rhfardin/freesender.git
 cd freesender
 pnpm install --frozen-lockfile
 pnpm exec wrangler login

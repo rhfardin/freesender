@@ -2,7 +2,7 @@
 
 Use this walkthrough to check an installation with no inbox, contacts or outgoing mail. The recording shows a disposable local account and a sample setup code. Always use your own unique secrets.
 
-[Watch the 19-second walkthrough (MP4)](https://github.com/rhfardin2/freesender/releases/download/v1.0.0/FreeSender-first-run.mp4) · [Report setup feedback](https://github.com/rhfardin2/freesender/issues/new?template=installation.yml)
+[Watch the 19-second walkthrough (MP4)](https://github.com/rhfardin/freesender/releases/download/v1.0.0/FreeSender-first-run.mp4) · [Report setup feedback](https://github.com/rhfardin/freesender/issues/new?template=installation.yml)
 
 ## Choose an installation
 
@@ -13,7 +13,7 @@ For a hosted instance, follow the [Cloudflare instructions](../README.md#install
 Use Node.js 24 or 26 and pnpm 10.18.0. Run these commands in a new folder. Skip the first two lines if you have already cloned your fork.
 
 ```sh
-git clone https://github.com/rhfardin2/freesender.git
+git clone https://github.com/rhfardin/freesender.git
 cd freesender
 pnpm install --frozen-lockfile
 cp .dev.vars.example .dev.vars
@@ -65,4 +65,4 @@ Leave the campaign in draft. No contacts or inboxes are needed. For a local tria
 | Sign-in reports an untrusted origin | Open the configured `APP_URL` exactly, including its scheme and port. Check the custom domain configuration if you use one. |
 | The dashboard requests a postal address | Add it under **Settings** before starting a real campaign. This reminder does not block the draft walkthrough. |
 
-If the issue persists, [share the last step that worked](https://github.com/rhfardin2/freesender/issues/new?template=installation.yml). Redact private URLs, identifiers, credentials and all contact or message data.
+If the issue persists, [share the last step that worked](https://github.com/rhfardin/freesender/issues/new?template=installation.yml). Redact private URLs, identifiers, credentials and all contact or message data.
