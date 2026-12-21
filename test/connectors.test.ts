@@ -354,7 +354,9 @@ describe("OAuth helpers", () => {
     // A payload rewritten to never expire no longer matches its signature.
     const forged = btoa(JSON.stringify({ p: "google", n: "x", e: 9e15, s: "user_1" })).replace(/=+$/, "");
     expect(await reason(`${forged}.${signature}`)).toBe("bad_signature");
-    expect(await reason(`${body}.${signature.slice(0, -2)}AA`)).toBe("bad_signature");
+    // Replacing a random suffix with "AA" can leave the original value intact.
+    const changed = (signature.startsWith("A") ? "B" : "A") + signature.slice(1);
+    expect(await reason(`${body}.${changed}`)).toBe("bad_signature");
     expect(await reason(`${body}.!!!`)).toBe("bad_signature");
     expect(await reason(body)).toBe("malformed");
     expect(await reason(`${state}.extra`)).toBe("malformed");
