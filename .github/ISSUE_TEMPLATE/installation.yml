@@ -1,0 +1,43 @@
+name: Installation feedback
+description: Report a setup problem or tell us which steps worked.
+title: "[Install] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Remove passwords, setup codes, secrets, account IDs, private URLs, contact lists and message contents. For a security problem, use private reporting instead.
+  - type: dropdown
+    id: method
+    attributes:
+      label: How did you install FreeSender?
+      options:
+        - Deploy to Cloudflare button
+        - Terminal deploy
+        - Local development
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit, if known
+      placeholder: v1.0.0
+  - type: dropdown
+    id: reached
+    attributes:
+      label: How far did you get?
+      options:
+        - Before the build
+        - Build or deployment
+        - Database setup
+        - Owner account screen
+        - Dashboard
+        - Draft campaign
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: What happened?
+      description: Which step worked or was confusing? If blocked, include the expected outcome and a redacted error message.
+    validations:
+      required: true

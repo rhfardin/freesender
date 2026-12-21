@@ -6,6 +6,12 @@ A free cold email sender you host yourself on Cloudflare. It works like Smartlea
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/rhfardin2/freesender)
 
+[First-run guide](docs/first-run.md) · [Watch setup (19s)](https://github.com/rhfardin2/freesender/releases/download/v1.0.0/FreeSender-first-run.mp4) · [Installation feedback](https://github.com/rhfardin2/freesender/issues/new?template=installation.yml) · [Contribute](CONTRIBUTING.md)
+
+Try the [local walkthrough](docs/first-run.md#run-locally) to create a draft and check the approval screen without connecting a mailbox or sending email.
+
+![FreeSender dashboard on a fresh installation](docs/images/overview.png)
+
 ## What it does
 
 - **Many inboxes, one campaign.** Sends rotate across your inboxes, and each inbox has its own daily cap, gaps between emails and ramp-up.
@@ -42,34 +48,35 @@ A free cold email sender you host yourself on Cloudflare. It works like Smartlea
 
 ## Install: with a terminal
 
-You need Node 20+ and pnpm.
+Use Node.js 24 or 26 and pnpm 10.18.0. Check that Wrangler is signed into the intended account before deploying.
 
 ```bash
 git clone https://github.com/rhfardin2/freesender.git
 cd freesender
-pnpm install
+pnpm install --frozen-lockfile
 pnpm exec wrangler login
+pnpm exec wrangler whoami
 ```
 
-Build and deploy. The first deploy creates the database and storage, then fills in the database tables:
+For a new installation, copy `.dev.vars.example` to `.dev.vars` and [fill the three required values](docs/first-run.md#run-locally) with fresh production secrets. Keep this file private. Only include values intended for this deployment. The following command uploads all secrets in that file with the Worker. Preserve existing keys when updating a deployment.
 
 ```bash
-pnpm build && pnpm run deploy
+pnpm build && pnpm exec wrangler deploy --secrets-file .dev.vars
 ```
 
-Set the three secrets (each command asks for the value; each one takes effect at once):
+Once deployment succeeds, check the database name and account, then apply the database migrations.
 
 ```bash
-pnpm exec wrangler secret put BETTER_AUTH_SECRET
-pnpm exec wrangler secret put CREDENTIALS_KEY
-pnpm exec wrangler secret put SETUP_CODE
+pnpm db:migrate:remote
 ```
 
-Then open the address the deploy printed and create your account with the setup code.
+Open the Worker URL and [create the owner account](docs/first-run.md#create-the-owner-account).
 
 **Your own domain:** add `"routes": [{ "pattern": "app.yourdomain.com", "custom_domain": true }]` to `wrangler.jsonc` (the domain must be on Cloudflare) and deploy again. If the app keeps its workers.dev address too, also set `"vars": { "APP_URL": "https://app.yourdomain.com" }`, so sign-in is accepted only on your own domain.
 
 ## First campaign
+
+For a no-send trial, [stop at the draft review screen](docs/first-run.md#make-a-draft-and-stop). Before starting a real campaign, add your postal address under **Settings**.
 
 1. **Inboxes → Add inbox.** For Google Workspace or Gmail, turn on 2-Step Verification and make an app password in your Google account, then pick "Google Workspace or Gmail (app password)". Got many inboxes? "Upload Google inboxes" reads a sheet of addresses and app passwords.
 2. **Check DNS.** Press "Check DNS" on the inbox. It switches on only when SPF, DKIM and DMARC pass.
@@ -104,6 +111,8 @@ Put these in `.dev.vars` locally, or set them with `pnpm exec wrangler secret pu
 Only email people you have a real reason to contact, say who you are, and honour every opt-out. FreeSender adds an opt-out line and a one-click unsubscribe header, but following the law where you and your recipients live (CAN-SPAM, GDPR, CASL and others) is your job.
 
 ## Develop
+
+Read the [contribution guide](CONTRIBUTING.md) for the local setup, testing and pull request process. For installation problems, see [troubleshooting](docs/first-run.md#troubleshooting).
 
 ```bash
 cp .dev.vars.example .dev.vars   # fill in the three required values
