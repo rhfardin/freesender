@@ -66,3 +66,9 @@ Leave the campaign in draft. No contacts or inboxes are needed. For a local tria
 | The dashboard requests a postal address | Add it under **Settings** before starting a real campaign. This reminder does not block the draft walkthrough. |
 
 If the issue persists, [share the last step that worked](https://github.com/rhfardin/freesender/issues/new?template=installation.yml). Redact private URLs, identifiers, credentials and all contact or message data.
+
+## Check reply handling without a mailbox
+
+Run `pnpm exec vitest run test/replies.test.ts` after installation. These synthetic replies run locally. A request such as “Yes, I saw this. Please don’t email me again” must resolve to `do_not_contact`. A quoted opt-out from a previous message must stay out of that decision.
+
+To report a missed opt-out, replace names, addresses and domains with fictional examples. Keep the original punctuation, line breaks and quote markers. Include your expected category and the actual result.

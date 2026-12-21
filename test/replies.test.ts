@@ -120,3 +120,22 @@ describe("what goes on to the owner's mailbox (2026-12-07)", () => {
     expect(forwardToOwner({ kind: "probe_reply", fromAddress: "a@b.test" })).toBe(false);
   });
 });
+
+describe("explicit opt-outs take precedence over interest", () => {
+  it.each([
+    "Yes, I saw this. Please don’t email me again.",
+    "Hello,\nSTOP\nThanks",
+    "Please opt‑out",
+    "Could you take us off your list?",
+    "Please remove this address",
+    "Yes. " + "Thanks for the update. ".repeat(45) + "Please stop\ncontacting us.",
+  ])("honors a recipient request %#", (text) => {
+    expect(guessCategory(text)).toBe("do_not_contact");
+  });
+
+  it("ignores the quoted request, mobile signature and unrelated prose", () => {
+    expect(guessCategory("Yes, send it over.\n> Please opt-out")).toBe("interested");
+    expect(isOptOut("Thanks\n--\nSTOP")).toBe(false);
+    expect(isOptOut("The bus stop is nearby.")).toBe(false);
+  });
+});

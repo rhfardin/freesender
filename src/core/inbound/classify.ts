@@ -85,10 +85,18 @@ const OPT_OUT = [
 
 /** True when the person is asking not to be emailed again. Checks only their own words, not the quoted email. */
 export function isOptOut(replyText: string): boolean {
-  const own = stripQuoted(replyText).slice(0, 600);
+  const own = stripQuoted(replyText)
+    .replace(/[‘’]/g, "'")
+    .replace(/[‐‑–—]/g, "-")
+    .replace(/[^\S\n]+/g, " ");
   if (!own) return false;
   const firstLine = own.split("\n").find((l) => l.trim()) ?? "";
-  return OPT_OUT[0]!.test(firstLine) || OPT_OUT[2]!.test(firstLine) || OPT_OUT[1]!.test(own);
+  // A request can follow a greeting or a long explanation. Keep bare
+  // commands anchored to a whole line so incidental "stop" stays neutral.
+  if (own.split("\n").some((line) => OPT_OUT[0]!.test(line))) return true;
+  const prose = own.replace(/\s+/g, " ");
+  return OPT_OUT[2]!.test(firstLine) || OPT_OUT[1]!.test(prose)
+    || /\b(?:opt[ -](?:me |us )?out|take us off|don'?t (?:contact|email|message) (?:me|us)|remove (?:this |our )(?:email|address)|stop (?:these |the )?(?:emails|messages))\b/i.test(prose);
 }
 
 const MONTHS = "jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?";
@@ -126,9 +134,9 @@ const RULES: [ReplyCategory, RegExp][] = [
 
 /** A first guess at the mood of a real reply, from its own words. Null when nothing matches. */
 export function guessCategory(replyText: string): ReplyCategory | null {
+  if (isOptOut(replyText)) return "do_not_contact";
   const own = stripQuoted(replyText).slice(0, 800);
   if (!own) return null;
-  if (isOptOut(own)) return "do_not_contact";
   for (const [category, pattern] of RULES) if (pattern.test(own)) return category;
   return null;
 }
